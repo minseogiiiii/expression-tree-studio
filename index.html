@@ -225,23 +225,20 @@ body{font-size:14px;line-height:1.48}
     <div class="topright"><span class="live-pill"><i></i> Local</span><button id="reset-all" class="quiet small">Reset experiment</button></div>
   </header>
   <main class="main">
-    <div class="workspace-heading"><h1>See how structure changes meaning.</h1><span class="workspace-caption">Edit · Rotate · Trace</span></div>
+    <div class="workspace-heading"><h1>See how structure changes meaning.</h1><span class="workspace-caption">Edit · Explore · Trace</span></div>
     <section class="editor" aria-label="Live expression editor">
       <div class="editor-main"><label for="expression-input">Expression <span class="live-tag">Live</span></label>
         <input id="expression-input" data-testid="expression-input" autocomplete="off" spellcheck="false" maxlength="500" inputmode="text" value="8 - (3 - 1)" aria-describedby="input-status" />
         <div id="input-status" class="editor-feedback" role="status" aria-live="polite">Live tree enabled. Operators: + − × ÷</div>
       </div>
-      <div class="editor-sample"><label for="example-picker">Example</label><select id="example-picker" aria-label="Choose an example"><option value="8 - (3 - 1)">Nested subtraction</option><option value="2 + 3 * 4">Operator precedence</option><option value="24 / (6 - 2)">Division / grouping</option><option value="(7 - 2) * (3 + 1)">Two subtrees</option></select></div>
+      <div class="editor-sample"><label for="example-picker">Example</label><select id="example-picker" aria-label="Choose an example"><option value="8 - (3 - 1)">Nested subtraction</option><option value="(8 - 3) - 1">Same tokens, different grouping</option><option value="2 + 3 * 4">Operator precedence</option><option value="24 / (6 - 2)">Division / grouping</option><option value="(7 - 2) * (3 + 1)">Two subtrees</option></select></div>
     </section>
     <section class="visual-layout">
       <div class="scene-panel" aria-label="Spatial expression tree">
         <div class="panel-top"><div class="pane-title">Expression Tree <span class="pane-sub" id="node-count">INITIALIZING</span></div><div class="pane-tag" id="scene-mode">3D · Interactive</div></div>
         <div class="scene-wrapper" id="scene-wrapper" tabindex="0" aria-label="Three-dimensional expression tree. Drag background to orbit, scroll to zoom, click nodes to inspect. Arrow keys rotate the camera." data-testid="scene-wrapper">
           <svg id="scene" viewBox="0 0 1000 570" role="img" aria-label="Interactive spatial tree with projected depth and rotatable camera"></svg>
-          <svg id="semantic-overlay" class="semantic-overlay" viewBox="0 0 1000 570" aria-hidden="true" hidden></svg>
-          <svg id="preview-scene" class="preview-scene" viewBox="0 0 1000 570" aria-hidden="true"></svg>
           <div id="startup-status" class="startup-status" role="status" aria-live="polite"><strong class="startup-title">Initializing the interactive tree</strong><span class="startup-detail">If the diagram does not load, use the self-contained index.html. No other files or server are required.</span></div>
-          <div id="drag-preview" class="drag-preview" hidden role="status" aria-live="off"><span id="drag-message">Drop to rotate</span></div>
           <div id="node-editor" class="node-editor" hidden role="group" aria-label="Edit selected tree node">
             <label for="node-edit-value" id="node-edit-label">NODE VALUE</label>
             <input id="node-edit-value" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="node-edit-error" />
@@ -252,7 +249,7 @@ body{font-size:14px;line-height:1.48}
           <div class="scene-crosshair">+</div>
           <div class="scene-tools" aria-label="3D camera controls"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">＋</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="fit-camera" title="Fit tree to view (F)" aria-label="Fit tree to view">FIT</button><button id="reset-camera" title="Reset view (0)" aria-label="Reset 3D view">↺</button></div>
           <div class="scene-axes" aria-hidden="true"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div>
-          <div class="scene-help">Drag to orbit <span>·</span> Double-click a node to edit <span>·</span> Drag an operator to rotate</div>
+          <div class="scene-help">Click a node to inspect · Drag to orbit</div>
         </div>
         <div class="scene-bottom"><div class="legend"><span><i class="legend-op"></i> Operator</span><span><i class="legend-val"></i> Operand</span><span><i class="legend-active"></i> Active call</span><span><i class="legend-ghost"></i> Incomplete input</span></div><div class="scene-steps"><button id="undo" title="Undo (Cmd/Ctrl+Z)" aria-label="Undo">↶ Undo</button><button id="redo" title="Redo (Cmd/Ctrl+Shift+Z)" aria-label="Redo">↷ Redo</button></div></div>
       </div>
@@ -270,8 +267,8 @@ body{font-size:14px;line-height:1.48}
             <div id="inspector" class="inspector-inner" aria-live="polite">Initializing node inspector…</div>
           </div>
           <div class="change-panel" id="change-panel" hidden>
-            <div class="panel-top"><div class="pane-title">Structural change</div><button id="diff-toggle" class="diff-toggle" aria-pressed="false" disabled>Ghost view</button></div>
-            <div class="change-inner"><div class="compare-values"><div><small>Before</small><strong id="before-expression">8 - (3 - 1)</strong><span id="before-value">6</span></div><b>→</b><div><small>Now</small><strong id="after-expression">8 - (3 - 1)</strong><span id="after-value">6</span></div></div><div id="change-note">Make an edit or rotate an operator to compare states.</div><div id="diff-legend" class="diff-legend" hidden>Dashed edges: previous structure · Solid amber: new connections</div></div>
+            <div class="panel-top"><div class="pane-title">Expression comparison</div></div>
+            <div class="change-inner"><div class="compare-values"><div><small>Before</small><strong id="before-expression">8 - (3 - 1)</strong><span id="before-value">6</span></div><b>→</b><div><small>Now</small><strong id="after-expression">8 - (3 - 1)</strong><span id="after-value">6</span></div></div><div id="change-note">Change the expression to compare results.</div></div>
           </div>
         </div>
       </aside>
@@ -484,39 +481,6 @@ function findParent(root, id, parent = null) {
   if (root.id === id) return parent;
   return root.left && findParent(root.left, id, root) || root.right && findParent(root.right, id, root) || null;
 }
-function rotate(root, pivotId, direction) {
-  if (direction !== 'left' && direction !== 'right') throw new ExpressionError('Unknown rotation direction.');
-  const pivot = findNode(root, pivotId);
-  if (!pivot || pivot.kind !== 'operator') throw new ExpressionError('Select an operator to rotate.');
-  const promote = direction === 'left' ? pivot.right : pivot.left;
-  if (promote?.kind !== 'operator') throw new ExpressionError(`Cannot rotate ${direction}: adjacent child must be an operator.`);
-  let rewritten;
-  if (direction === 'left') {
-    const newPivot = { ...pivot, right: promote.left };
-    rewritten = { ...promote, left: newPivot };
-  } else {
-    const newPivot = { ...pivot, left: promote.right };
-    rewritten = { ...promote, right: newPivot };
-  }
-  const replace = (node) => {
-    if (node.id === pivotId) return rewritten;
-    if (node.kind === 'number') return node;
-    const l = replace(node.left), r = replace(node.right);
-    return l === node.left && r === node.right ? node : { ...node, left: l, right: r };
-  };
-  const next = replace(root);
-  validateTree(next);
-  if (rawInorder(next) !== rawInorder(root)) throw new ExpressionError('Rotation invariant failed: inorder changed.');
-  return next;
-}
-function rotationFromDrop(root, draggedId, targetId) {
-  const source = findNode(root, draggedId);
-  const target = findNode(root, targetId);
-  if (!source || !target || source.kind !== 'operator' || target.kind !== 'operator') return null;
-  const parent = findParent(root, draggedId);
-  if (!parent || parent.id !== targetId) return null;
-  return { pivotId: targetId, direction: parent.left.id === draggedId ? 'right' : 'left' };
-}
 function compare(rootA, rootB) {
   const oldValue = evaluate(rootA), newValue = evaluate(rootB);
   return {
@@ -654,36 +618,6 @@ function interpretInput(source) {
   }
 }
 
-/** Identity-aware comparison of two immutable expression AST snapshots.
- *  Edge keys are ordered (parent, child); two opposite directions are distinct.
- *  This is intentionally not a symbolic algebra equivalence checker.
- */
-function analyzeTransformation(before,after){
-  validateTree(before);validateTree(after);
-  const oldNodes=new Map(walk(before,'preorder').map(n=>[n.id,n]));
-  const newNodes=new Map(walk(after,'preorder').map(n=>[n.id,n]));
-  const sameIdentity=oldNodes.size===newNodes.size&&[...oldNodes.keys()].every(id=>newNodes.has(id) && oldNodes.get(id).kind===newNodes.get(id).kind);
-  const edges=(root)=>{
-    const out=[];
-    for(const n of walk(root,'preorder')){
-      if(n.left)out.push({from:n.id,to:n.left.id});
-      if(n.right)out.push({from:n.id,to:n.right.id});
-    }
-    return out;
-  };
-  const key=e=>`${e.from}\u0000${e.to}`;
-  const oldEdges=edges(before),newEdges=edges(after);
-  const oldKeys=new Set(oldEdges.map(key)),newKeys=new Set(newEdges.map(key));
-  const changedTokens=sameIdentity?[...oldNodes].filter(([id,n])=>displayToken(n)!==displayToken(newNodes.get(id))).map(([id])=>id):[];
-  const removedEdges=sameIdentity?oldEdges.filter(e=>!newKeys.has(key(e))):[];
-  const addedEdges=sameIdentity?newEdges.filter(e=>!oldKeys.has(key(e))):[];
-  const comparison=compare(before,after);
-  return {
-    ...comparison,sameIdentity,changedTokens,removedEdges,addedEdges,
-    isStructuralChange:sameIdentity&&(removedEdges.length>0||addedEdges.length>0),
-    isPureRewire:sameIdentity&&changedTokens.length===0&&(removedEdges.length>0||addedEdges.length>0),
-  };
-}
 
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -695,7 +629,7 @@ const state = {
   selectedId:base.id,order:'inorder',step:0,timer:null,traceExpanded:false,
   input:{status:'valid',root:base,message:'Expression is valid',ghostId:null},
   camera:{yaw:-0.36,pitch:-0.32,zoom:1}, pointer:null,
-  projected:new Map(), visualPositions:new Map(), morphPending:false, morphRevision:0, morphFrame:0, nodeEdit:null, lastTap:null, draft:false, diffVisible:true
+  projected:new Map(), visualPositions:new Map(), morphPending:false, morphRevision:0, morphFrame:0, nodeEdit:null, lastTap:null, draft:false
 };
 const root=()=>state.history[state.index].root;
 const activeRoot=()=>state.input.status==='partial' && state.input.root ? state.input.root : root();
@@ -750,19 +684,6 @@ function updateHistory(direction){
   const next=state.index+direction;
   if(next<0||next>=state.history.length)return;
   finishEditing();state.index=next;state.selectedId=root().id;state.morphPending=true;resetPlayback();reconcileInput();render();
-}
-function rotateSelected(direction,pivotId=state.selectedId){
-  if(!isReady()){toast('Finish the expression before rotating its tree.');return;}
-  try{
-    const from=root();const pivot=findNode(from,pivotId);
-    const promoted=direction==='left'?pivot?.right:pivot?.left;
-    const next=rotate(from,pivotId,direction);
-    closeNodeEditor(true);finishEditing();
-    const changed=commit(next,`Rotate ${direction}`,'rotation');
-    state.selectedId=promoted.id;
-    reconcileInput();render();
-    if(changed)toast(`Rotation applied. Inorder order remains ${readable(rawInorder(next))}.`);
-  }catch(e){toast(e.message);}
 }
 const cameraInitial={yaw:-0.36,pitch:-0.32,zoom:1};
 function resetCamera(){state.camera={...cameraInitial};renderScene();}
@@ -839,7 +760,7 @@ function animateMorph(from,to,edges){
 }
 function renderScene(){
   const sceneRoot=activeRoot(),scene=$('scene');
-  if(!sceneRoot){$('startup-status').hidden=true;state.projected=new Map();$('semantic-overlay').innerHTML='';scene.innerHTML='<text x="500" y="285" text-anchor="middle" font-size="20" fill="#82939d">Enter a number to begin</text>';return;}
+  if(!sceneRoot){$('startup-status').hidden=true;state.projected=new Map();scene.innerHTML='<text x="500" y="285" text-anchor="middle" font-size="20" fill="#82939d">Enter a number to begin</text>';return;}
   if(state.morphFrame){cancelAnimationFrame(state.morphFrame);state.morphFrame=0;}
   state.morphRevision++;
   const previous=new Map(state.visualPositions);
@@ -858,15 +779,12 @@ function renderScene(){
     const c=projectPoint({x:-gridRange,y:planeY,z:i},fitScale),d=projectPoint({x:gridRange,y:planeY,z:i},fitScale);
     fragments.push(`<path class="scene-grid" d="M ${a.x.toFixed(2)} ${a.y.toFixed(2)} L ${b.x.toFixed(2)} ${b.y.toFixed(2)} M ${c.x.toFixed(2)} ${c.y.toFixed(2)} L ${d.x.toFixed(2)} ${d.y.toFixed(2)}"/>`);
   }
-  const prev=state.index>0?state.history[state.index-1].root:null;
-  const semantic=isReady()&&prev&&state.history[state.index].kind==='rotation'?analyzeTransformation(prev,root()):null;
-  const added=new Set(semantic?.addedEdges.map(e=>`${e.from}:${e.to}`)??[]);
   const tracePath=state.tracePath??new Set();
   const picked=isReady()?findNode(root(),state.selectedId):null;
   const pickedParent=picked?findParent(root(),picked.id):null;
   const relatedIds=new Set([picked?.id,pickedParent?.id,picked?.left?.id,picked?.right?.id].filter(Boolean));
-  const links=layout.links.map(([a,b])=>({parent:a.id,child:b.id,a:projected.get(a.id),b:projected.get(b.id),active:a.id===state.traceNodeId||b.id===state.traceNodeId,callPath:tracePath.has(a.id)&&tracePath.has(b.id),changed:added.has(`${a.id}:${b.id}`),related:relatedIds.has(a.id)&&relatedIds.has(b.id)}));
-  const edgeLines=links.map(({a,b,parent,child,active,callPath,changed,related})=>`<line data-edge-parent="${svgEsc(parent)}" data-edge-child="${svgEsc(child)}" class="scene-link ${active?'active':''} ${callPath?'call-path':''} ${related?'related':''} ${changed&&state.diffVisible?'new-link':''}" x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}"/>`).join('');
+  const links=layout.links.map(([a,b])=>({parent:a.id,child:b.id,a:projected.get(a.id),b:projected.get(b.id),active:a.id===state.traceNodeId||b.id===state.traceNodeId,callPath:tracePath.has(a.id)&&tracePath.has(b.id),related:relatedIds.has(a.id)&&relatedIds.has(b.id)}));
+  const edgeLines=links.map(({a,b,parent,child,active,callPath,related})=>`<line data-edge-parent="${svgEsc(parent)}" data-edge-child="${svgEsc(child)}" class="scene-link ${active?'active':''} ${callPath?'call-path':''} ${related?'related':''}" x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}"/>`).join('');
   const ordered=[...layout.nodes].sort((a,b)=>projected.get(a.id).depth-projected.get(b.id).depth);
   const nodeVisual=ordered.map(n=>{
     const p=projected.get(n.id),ghost=n.id===state.input.ghostId&&state.input.status==='partial';
@@ -888,7 +806,6 @@ function renderScene(){
   scene.innerHTML=`<defs><clipPath id="floorClip"><rect x="0" y="360" width="1000" height="210"/></clipPath><radialGradient id="shadeOperator" cx="28%" cy="20%" r="85%"><stop offset="0%" stop-color="#90775c"/><stop offset="53%" stop-color="#6e5e4d"/><stop offset="100%" stop-color="#403a34"/></radialGradient><radialGradient id="shadeOperand" cx="27%" cy="22%" r="89%"><stop offset="0%" stop-color="#577181"/><stop offset="59%" stop-color="#324a59"/><stop offset="100%" stop-color="#20303b"/></radialGradient></defs><g clip-path="url(#floorClip)" aria-hidden="true">${fragments.join('')}</g><g>${edgeLines}</g><g>${nodeVisual}</g>`;
   $('node-count').textContent=`${layout.nodes.length} nodes · ${maxDepth+1} levels`;
   $('startup-status').hidden=true;
-  renderSemanticOverlay();
   const doMorph=state.morphPending;
   state.morphPending=false;
   if(doMorph){
@@ -897,102 +814,12 @@ function renderScene(){
   }else{state.visualPositions=new Map(projected);positionNodeEditor();}
 }
 
-function semanticPrevious(){
-  if(!isReady()||state.index===0||state.history[state.index]?.kind!=='rotation')return null;
-  const before=state.history[state.index-1].root;
-  const analysis=analyzeTransformation(before,root());
-  return analysis.isPureRewire?{before,analysis}:null;
-}
-// Render the BEFORE geometry in the same camera coordinates. Never mutate the AST.
-function renderSemanticOverlay(){
-  const overlay=$('semantic-overlay'),data=semanticPrevious();
-  const visible=Boolean(data&&state.diffVisible&&!state.pointer&&!state.nodeEdit);
-  overlay.toggleAttribute('hidden',!visible);
-  if(!visible){overlay.innerHTML='';return;}
-  const {before,analysis}=data;
-  const {layout,world,fitScale,centerX,centerY}=sceneGeometry(before);
-  const oldPositions=new Map();
-  for(const n of layout.nodes){
-    const q=projectPoint(world.get(n.id),fitScale);
-    oldPositions.set(n.id,{x:q.x-centerX*fitScale*state.camera.zoom,y:q.y-centerY*fitScale*state.camera.zoom});
-  }
-  const changed=new Set(analysis.removedEdges.map(e=>`${e.from}:${e.to}`));
-  const links=layout.links.map(([a,b])=>{
-    const pa=oldPositions.get(a.id),pb=oldPositions.get(b.id);
-    return `<line class="semantic-old-edge ${changed.has(`${a.id}:${b.id}`)?'removed':''}" x1="${pa.x.toFixed(1)}" y1="${pa.y.toFixed(1)}" x2="${pb.x.toFixed(1)}" y2="${pb.y.toFixed(1)}"/>`;
-  }).join('');
-  const nodes=layout.nodes.map(n=>{
-    const a=oldPositions.get(n.id),b=state.projected.get(n.id);
-    if(!b||Math.hypot(a.x-b.x,a.y-b.y)<14)return '';
-    return `<g transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><circle r="16" class="semantic-old-node"/><text y="-24" text-anchor="middle">${escapeHTML(n.id)}</text></g>`;
-  }).join('');
-  overlay.innerHTML=`<g aria-hidden="true">${links}${nodes}<text x="20" y="33" class="semantic-caption">PREVIOUS STRUCTURE · GHOST LINKS</text></g>`;
-}
 
 function eventScenePosition(evt){
   // SVG may be letterboxed in a non-16:9 panel; clientRect scaling is wrong.
   const svg=$('scene'), matrix=svg.getScreenCTM();
   if(matrix){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;const q=p.matrixTransform(matrix.inverse());return {x:q.x,y:q.y};}
   const r=svg.getBoundingClientRect();return {x:(evt.clientX-r.left)/r.width*1000,y:(evt.clientY-r.top)/r.height*570};
-}
-function nearestValidDrop(sourceId,evt){
-  const point=eventScenePosition(evt);
-  let nearest=null,distance=Infinity;
-  for(const [id,xy] of state.visualPositions){
-    if(id===sourceId)continue;
-    const d=Math.hypot(xy.x-point.x,xy.y-point.y);
-    if(d<distance){distance=d;nearest=id;}
-  }
-  if(distance>51)return null;
-  const rotation=rotationFromDrop(root(),sourceId,nearest);
-  return rotation?{...rotation,targetId:nearest}:null;
-}
-function drawRotationGhost(drop){
-  // Ghost nodes/edges represent the full proposed geometry, not a committed AST.
-  // Invalid targets never get a preview or mutate state.
-  try{
-    const proposed=rotate(root(),drop.pivotId,drop.direction);
-    const {layout,world,fitScale,centerX,centerY}=sceneGeometry(proposed);
-    const positions=new Map();
-    for(const n of layout.nodes){
-      const q=projectPoint(world.get(n.id),fitScale);
-      positions.set(n.id,{x:q.x-centerX*fitScale*state.camera.zoom,y:q.y-centerY*fitScale*state.camera.zoom});
-    }
-    const lines=layout.links.map(([a,b])=>{
-      const x=positions.get(a.id),y=positions.get(b.id);
-      return `<line x1="${x.x.toFixed(1)}" y1="${x.y.toFixed(1)}" x2="${y.x.toFixed(1)}" y2="${y.y.toFixed(1)}"/>`;
-    }).join('');
-    const nodes=layout.nodes.map(n=>{
-      const q=positions.get(n.id);
-      return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="15"/>`;
-    }).join('');
-    $('preview-scene').innerHTML=`<g>${lines}${nodes}</g><text x="18" y="28">PROPOSED ROTATION · RELEASE TO APPLY</text>`;
-  }catch(e){$('preview-scene').innerHTML='';}
-}
-function updateDragPreview(evt,p){
-  const target=isReady()?nearestValidDrop(p.nodeId,evt):null;
-  p.drop=target;
-  $('semantic-overlay').setAttribute('hidden','');
-  const overlay=$('drag-preview'),wrapper=$('scene-wrapper').getBoundingClientRect();
-  overlay.hidden=false;
-  overlay.classList.toggle('allowed',!!target);
-  overlay.style.left=clamp(evt.clientX-wrapper.left+15,8,wrapper.width-175)+'px';
-  overlay.style.top=clamp(evt.clientY-wrapper.top+15,8,wrapper.height-44)+'px';
-  $('drag-message').textContent=target?`Release · rotate ${target.direction}`:'Drop onto direct parent operator';
-  if(target){
-    if(p.previewTarget!==target.targetId || !p.previewDrop){
-      p.previewTarget=target.targetId;p.previewDrop=target;
-      drawRotationGhost(target);
-    }
-  }else{
-    p.previewTarget=null;p.previewDrop=null;$('preview-scene').innerHTML='';
-  }
-  for(const node of $('scene').querySelectorAll('.drop-valid'))node.classList.remove('drop-valid');
-  if(target){const node=$('scene').querySelector(`[data-node="${target.targetId}"]`);if(node)node.classList.add('drop-valid');}
-}
-function clearDragPreview(){
-  $('drag-preview').hidden=true;$('preview-scene').innerHTML='';renderSemanticOverlay();
-  for(const node of $('scene').querySelectorAll('.drop-valid'))node.classList.remove('drop-valid');
 }
 function onSceneDown(evt){
   if(evt.button!==0 || evt.target.closest?.('.scene-tools,.node-editor'))return;
@@ -1006,12 +833,11 @@ function onSceneDown(evt){
 function onSceneMove(evt){const p=state.pointer;if(!p||p.pointerId!==evt.pointerId)return;
   const dx=evt.clientX-p.x,dy=evt.clientY-p.y;
   if(Math.hypot(evt.clientX-p.startX,evt.clientY-p.startY)>7)p.moved=true;
-  if(p.mode==='orbit'&&p.moved){$('scene-wrapper').classList.add('orbiting');cameraOrbit(dx,dy);}
-  if(p.mode==='node'&&p.moved){$('scene-wrapper').classList.add('node-dragging');updateDragPreview(evt,p);}
+  if(p.moved){$('scene-wrapper').classList.add('orbiting');cameraOrbit(dx,dy);}
   p.x=evt.clientX;p.y=evt.clientY;
 }
 function onSceneUp(evt){const p=state.pointer;if(!p||p.pointerId!==evt.pointerId)return;
-  state.pointer=null;$('scene-wrapper').classList.remove('orbiting','node-dragging');clearDragPreview();
+  state.pointer=null;$('scene-wrapper').classList.remove('orbiting');
   if(p.mode==='node'){
     if(!p.moved){
       if(isReady()&&findNode(root(),p.nodeId)){
@@ -1024,13 +850,9 @@ function onSceneUp(evt){const p=state.pointer;if(!p||p.pointerId!==evt.pointerId
       return;
     }
     state.lastTap=null;
-    if(!isReady()){toast('Complete your expression before changing its structure.');return;}
-    const drop=nearestValidDrop(p.nodeId,evt);
-    if(drop)rotateSelected(drop.direction,drop.pivotId);
-    else toast('To rotate, drag an operator onto its direct parent operator.');
   }
 }
-function onSceneCancel(){state.pointer=null;$('scene-wrapper').classList.remove('orbiting','node-dragging');clearDragPreview();}
+function onSceneCancel(){state.pointer=null;$('scene-wrapper').classList.remove('orbiting');}
 function positionNodeEditor(){
   if(!state.nodeEdit)return;
   const point=state.visualPositions.get(state.nodeEdit.id);
@@ -1123,20 +945,17 @@ function renderValue(){
 }
 function renderInspector(){
   const node=isReady()?findNode(root(),state.selectedId):null;
-  if(!node){$('inspector').innerHTML='<div class="inspect-kind">Finish editing to inspect or rotate a node.</div>';return;}
+  if(!node){$('inspector').innerHTML='<div class="inspect-kind">Finish editing to inspect a node.</div>';return;}
   const parent=findParent(root(),node.id);
   const subtree=evaluate(node);
-  const left=node.left?.kind==='operator';const right=node.right?.kind==='operator';
   $('inspector').innerHTML=`<div class="inspect-primary"><b>${escapeHTML(readable(displayToken(node)))}</b><span class="inspect-kind">${node.kind==='operator'?'Operator':'Operand'} · ${escapeHTML(node.id)}</span></div>
     <div class="inspect-row inspector-subtree"><span>Subtree value</span><strong>${escapeHTML(formatValue(subtree))}</strong></div>
     <div class="inspector-expression">${escapeHTML(readable(safeInfix(node)))}</div>
     <div class="inspect-row"><span>Parent</span><strong>${parent?escapeHTML(parent.id):'ROOT'}</strong></div>
     <div class="inspect-row"><span>Left child</span><strong>${node.left?escapeHTML(node.left.id):'NULL'}</strong></div>
     <div class="inspect-row"><span>Right child</span><strong>${node.right?escapeHTML(node.right.id):'NULL'}</strong></div>
-    <div class="inspect-actions"><button id="edit-selected" title="Edit value (double-click node)">Edit</button><button id="rotate-left" ${!right?'disabled':''} title="Promote right operator">↶ Rotate left</button><button id="rotate-right" ${!left?'disabled':''} title="Promote left operator">Rotate right ↷</button></div>`;
+    <div class="inspect-actions"><button id="edit-selected" title="Edit selected node">Edit node</button></div>`;
   $('edit-selected').addEventListener('click',()=>openNodeEditor(node.id));
-  $('rotate-left').addEventListener('click',()=>rotateSelected('left'));
-  $('rotate-right').addEventListener('click',()=>rotateSelected('right'));
 }
 function renderChange(){
   const previous=state.history[Math.max(0,state.index-1)].root;
@@ -1148,16 +967,11 @@ function renderChange(){
   $('after-expression').textContent=safeInfix(current);
   $('before-value').textContent=formatValue(resultA);
   $('after-value').textContent=formatValue(resultB);
-  const semantic=semanticPrevious();
-  const toggle=$('diff-toggle');
-  toggle.disabled=!semantic;toggle.setAttribute('aria-pressed',String(Boolean(semantic&&state.diffVisible)));
-  toggle.textContent=semantic?(state.diffVisible?'Hide ghost':'Show ghost'):'Ghost view';
-  $('diff-legend').hidden=!semantic;
-  if(!changed){$('change-note').textContent='Make an edit or rotate an operator to compare states.';return;}
-  const diff=analyzeTransformation(previous,current);
+  if(!changed){$('change-note').textContent='Change the expression to compare results.';return;}
+  const diff=compare(previous,current);
   $('change-note').textContent=diff.sameInorder ?
-    `Inorder tokens preserved. ${diff.sameValue?'Evaluation unchanged.':diff.change===null?'At least one value is undefined.':`Result changed by ${formatValue({ok:true,value:diff.change})}.`}`:
-    `Expression updated. ${diff.sameValue?'Same value, different grouping or tokens.':'Structure and arithmetic may differ.'}`;
+    (diff.sameValue?'Same inorder sequence and value.':diff.change===null?'At least one result is undefined.':'Same inorder sequence, different grouping and value.') :
+    'The expression and tree have updated.';
 }
 
 function renderStack(current){
@@ -1244,7 +1058,6 @@ function play(){
 }
 function wire(){
   $('trace-details').addEventListener('click',()=>{state.traceExpanded=!state.traceExpanded;render();});
-  $('diff-toggle').addEventListener('click',()=>{if(semanticPrevious()){state.diffVisible=!state.diffVisible;render();}});
   $('node-edit-value').addEventListener('input',e=>applyNodeEdit(e.target.value));
   $('node-edit-operator').addEventListener('change',e=>applyNodeEdit(e.target.value));
   $('node-edit-done').addEventListener('click',()=>{
@@ -1319,35 +1132,29 @@ function wireUX(){
   editor.setAttribute('aria-describedby','ux-hint input-status');
   const tools=document.querySelector('.scene-tools');const detail=document.createElement('details');detail.id='ux-camera';const summary=document.createElement('summary');summary.textContent='View controls';const controls=document.createElement('div');controls.className='ux-camera-controls';while(tools.firstChild)controls.append(tools.firstChild);detail.append(summary,controls);tools.append(detail);
   const prompt=document.createElement('p');prompt.id='ux-inspect-prompt';prompt.className='ux-prompt';$('inspector').before(prompt);
-  $('scene-wrapper').addEventListener('pointerup',()=>{if(state.pointer?.mode==='node'&&isReady())ux.inspected=true;},true);
+  $('scene-wrapper').addEventListener('pointerup',()=>{if(state.pointer?.mode==='node'&&!state.pointer.moved&&isReady())ux.inspected=true;},true);
   $('scene').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-node]')&&isReady())ux.inspected=true;},true);
   $('stack-frames').addEventListener('click',e=>{if(e.target.closest('[data-frame]'))ux.inspected=true;},true);
   $('reset-all').addEventListener('click',()=>{ux.inspected=false;detail.open=false;},true);
   $('trace-details').addEventListener('click',()=>{if(state.traceExpanded)pause();},true);
   const labels=document.querySelectorAll('.insight-grid span');labels[0].textContent='Without parentheses';labels[1].textContent='Value';
-  document.querySelector('.workspace-caption').textContent='Edit an expression to begin';
-  document.querySelector('.scene-help').textContent='Select a node to inspect · Drag empty space to orbit';
+  document.querySelector('.workspace-caption').textContent='Edit · Explore · Trace';
+  document.querySelector('.scene-help').textContent='Click a node to inspect · Drag to orbit';
   for(const el of document.querySelectorAll('[data-order]'))el.textContent=el.dataset.order[0].toUpperCase()+el.dataset.order.slice(1);
-  $('diff-toggle').title='Show the previous tree structure as dashed lines';
 }
 function renderUX(){
-  const ready=isReady(), selected=ux.inspected&&ready, rotated=Boolean(semanticPrevious());
+  const ready=isReady(), selected=ux.inspected&&ready;
   const hint=$('ux-hint');
   if(!ready)hint.textContent='Finish your expression to continue.';
-  else if(state.traceExpanded)hint.textContent='Follow the highlighted node as the recursive call stack changes.';
-  else if(rotated)hint.textContent='Notice what changed. Try tracing the recursion below.';
-  else if(!selected&&state.index===0)hint.textContent='Start here: change 8 to 9 and watch the tree update.';
-  else if(!selected)hint.textContent='Select an operator in the tree to explore its grouping.';
-  else hint.textContent='Inspect or edit the selected node. Try changing its grouping when available.';
+  else if(state.traceExpanded)hint.textContent='Trace: follow the highlighted node and recursive call stack.';
+  else if(!selected&&state.index===0)hint.textContent='Edit: try changing 8 to 9, or move the parentheses.';
+  else if(!selected)hint.textContent='Explore: click any node to see its subtree and value.';
+  else hint.textContent='Trace: open Trace recursion below to follow Java traversal.';
   $('inspector').hidden=!selected;
   $('ux-inspect-prompt').hidden=selected;
   $('ux-inspect-prompt').textContent=ready?'Select a number or operator in the tree to see its value and available actions.':'Complete the expression to inspect its nodes.';
   $('scene-wrapper').classList.toggle('ux-unselected',!selected&&state.step===0);
-  const l=$('rotate-left'),r=$('rotate-right');
-  if(l&&r){l.hidden=l.disabled;r.hidden=r.disabled;l.textContent=r.disabled?'Change grouping':'Group left';r.textContent=l.disabled?'Change grouping':'Group right';}
-  $('diff-toggle').hidden=!rotated;$('diff-legend').hidden=!rotated||!state.diffVisible;
   if(ready){const v=evaluate(root()), raw=rawInorderEvaluation(root());if(v.ok&&raw.ok&&v.value!==raw.value)$('meaning-note').textContent='Without parentheses, the result changes from '+formatValue(v)+' to '+formatValue(raw)+'.';}
-  if(rotated){const before=evaluate(state.history[state.index-1].root),after=evaluate(root());if(before.ok&&after.ok)$('change-note').textContent=before.value===after.value?'The inorder sequence stays the same. This expression keeps the same value.':'The inorder sequence stays the same, but grouping changes the value from '+formatValue(before)+' to '+formatValue(after)+'.';}
   document.querySelector('.scene-steps').hidden=$('undo').disabled&&$('redo').disabled;
   const expanded=state.traceExpanded;
   $('trace-details').textContent=expanded?'Hide trace':'Trace recursion';
@@ -1357,7 +1164,7 @@ function renderUX(){
 
 const originalRender=render;render=function(){originalRender();renderUX();};
 wireUX();wire();render();
-window.__ETS_DEBUG__={getState:()=>({index:state.index,historyCount:state.history.length,expression:safeInfix(root()),inputStatus:state.input.status,ghostId:state.input.ghostId,selectedId:state.selectedId,editingNode:state.nodeEdit?.id||null,order:state.order,step:state.step,traceLength:steps().length,camera:{...state.camera},traceExpanded:state.traceExpanded,diffVisible:state.diffVisible,semanticAvailable:!!semanticPrevious(),stackPhase:$('stack-phase').textContent,projectedCount:state.projected.size,morphActive:!!state.morphFrame,positions:[...state.visualPositions].map(([id,p])=>({id,x:p.x,y:p.y})),targets:[...state.projected].map(([id,p])=>({id,x:p.x,y:p.y}))}),resetCamera,fitCamera,zoom,orbit:cameraOrbit};
+window.__ETS_DEBUG__={getState:()=>({index:state.index,historyCount:state.history.length,expression:safeInfix(root()),inputStatus:state.input.status,ghostId:state.input.ghostId,selectedId:state.selectedId,editingNode:state.nodeEdit?.id||null,order:state.order,step:state.step,traceLength:steps().length,camera:{...state.camera},traceExpanded:state.traceExpanded,stackPhase:$('stack-phase').textContent,projectedCount:state.projected.size,morphActive:!!state.morphFrame,positions:[...state.visualPositions].map(([id,p])=>({id,x:p.x,y:p.y})),targets:[...state.projected].map(([id,p])=>({id,x:p.x,y:p.y}))}),resetCamera,fitCamera,zoom,orbit:cameraOrbit};
 
 </script>
 </body></html>
