@@ -1,39 +1,35 @@
 # Expression Tree Studio
 
-An interactive expression tree debugger for understanding how binary tree structure changes arithmetic meaning.
+An interactive CS102 learning tool for understanding how expression trees encode arithmetic structure and how recursive traversal works.
 
-**Version:** 3.4 · **Format:** static HTML/CSS/JavaScript · **Course context:** CS102
+**Version:** 3.7 (final) · **Format:** static HTML/CSS/JavaScript
 
-## Explore
+**[Open the public interactive website](https://expression-tree-studio-visualizer.onrender.com/)**
 
-- Edit an infix expression and watch the spatial tree update live.
-- Orbit, zoom, and reset the 3D-style tree visualization.
-- Inspect and directly edit numeric or operator nodes.
-- Rotate valid subtrees, compare their structure, and undo or redo changes.
-- Run preorder, inorder, or postorder traversal with synchronized Java-style trace and recursive call stack.
-- Observe why raw inorder output can lose parentheses and change an expression's value.
+No download, login, installation, or external dependency is required.
 
-**Try:** `8 - (3 - 1)` evaluates to `6`, while `(8 - 3) - 1` evaluates to `4`, although their raw inorder tokens are the same.
+## Edit · Explore · Trace
 
-## Open locally
+1. **Edit:** change an arithmetic expression or its parentheses and watch the tree and evaluation update live.
+2. **Explore:** select a number or operator to inspect its subtree, edit nodes, or move the 3D camera to inspect the structure.
+3. **Trace:** follow preorder, inorder, and postorder traversal through synchronized Java reference code, the active tree node, a conceptual recursive call stack, and traversal output.
 
-Open `index.html` directly in a modern browser. It contains all required CSS and JavaScript; no package installation or build step is necessary.
+Try `8 - (3 - 1)` (6) and `(8 - 3) - 1` (4). The inorder tokens are identical, but the grouping and value differ.
 
-## Public deployment
+The final interface uses contextual controls, collapsible tracing, and larger adaptive node labels. Tree rotation and structural ghost overlays were removed to simplify the learning experience. Camera orbit, node editing, undo/redo, and partial-input previews remain available.
 
-A Render **Static Site** can serve this repository from `main` with:
+## Run locally
 
-- Build command: `echo ready`
-- Publish directory: `.`
-- Auto deploy: enabled
+Open `index.html` in a modern browser. All CSS and JavaScript are embedded.
 
-Alternatively, enable GitHub Pages from `main` and `/ (root)`.
+## Deployment
 
-## Feedback
+Render Static Site: branch `main`, build command `echo ready`, publish directory `.`. Automatic deployment is configured; verify the deployed commit after updates.
 
-Feedback on visual clarity, ease of manipulating the tree, and whether the execution trace makes recursion easier to understand is welcome.
+## Verification
 
-## Notes
+The final HTML passed 73 automated Chromium regression checks at 1440, 390, and 320 pixel viewport widths, including evaluation, editing, node selection, camera interaction, undo/redo, traversal outputs, and playback controls. These are automated checks, not a formal usability study or a cross-browser certification.
 
-This is an educational visualization, not a Java virtual machine. The 2.5D call stack and heap relationships illustrate conceptual program state. Arithmetic inputs are deliberately restricted to the editor's supported grammar.
+## Scope
 
+This is an educational visualization, not a Java virtual machine. The call stack is a conceptual model of recursive traversal. Arithmetic inputs are restricted to the supported expression grammar.
