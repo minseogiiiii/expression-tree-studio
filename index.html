@@ -791,8 +791,13 @@ function renderScene(){
     const selected=state.selectedId===n.id&&isReady();
     const related=relatedIds.has(n.id);
     const active=state.traceNodeId===n.id&&isReady();
-    const radius=window.matchMedia('(max-width:640px)').matches?clamp(44*p.size,30,48):clamp(22*p.size,15,30);
+    const mobile=window.matchMedia('(max-width:640px)').matches;
+    const targetRadius=mobile?clamp(56*p.size,38,61):clamp(31*p.size,21,42);
+    let nearest=Infinity;
+    for(const [id,q] of projected){if(id!==n.id)nearest=Math.min(nearest,Math.hypot(p.x-q.x,p.y-q.y));}
+    const radius=Math.max(2,Math.min(targetRadius,nearest/2-4));
     const label=ghost?'?':n.kind==='operator'?n.value:String(n.value);
+    const fontSize=Math.min(mobile?clamp(34*p.size,24,40):clamp(24*p.size,17,30),radius*1.15,radius*2.6/Math.max(1,label.length));
     const fill=ghost?'#2e353e':n.kind==='operator'?'url(#shadeOperator)':'url(#shadeOperand)';
     const stroke=ghost?'#b29a76':n.kind==='operator'?'#b99b74':'#728e9e';
     const desc=ghost?'pending operand':n.kind==='operator'?'operator '+n.value:'operand '+n.value;
@@ -800,7 +805,7 @@ function renderScene(){
       <ellipse cx="2" cy="6" rx="${radius}" ry="${radius*.95}" fill="#080d11" opacity=".55"/>
       <circle class="node-outline" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>
       <path d="M ${(-radius*.63).toFixed(1)} ${(-radius*.37).toFixed(1)} Q 0 ${(-radius*.95).toFixed(1)} ${(radius*.62).toFixed(1)} ${(-radius*.38).toFixed(1)}" stroke="#ffffff" stroke-opacity=".13" stroke-width="1.3" fill="none"/>
-      <text text-anchor="middle" dominant-baseline="central" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="${window.matchMedia('(max-width:640px)').matches?clamp(27*p.size,19,32):clamp(17*p.size,12,21)}" font-weight="600" fill="#f7f4ed">${svgEsc(readable(label))}</text>
+      <text text-anchor="middle" dominant-baseline="central" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="${fontSize}" font-weight="600" fill="#f7f4ed">${svgEsc(readable(label))}</text>
       <text class="node-id" text-anchor="middle" y="${radius+13}" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#8b9da7">${svgEsc(n.id)}</text></g>`;
   }).join('');
   scene.innerHTML=`<defs><clipPath id="floorClip"><rect x="0" y="360" width="1000" height="210"/></clipPath><radialGradient id="shadeOperator" cx="28%" cy="20%" r="85%"><stop offset="0%" stop-color="#90775c"/><stop offset="53%" stop-color="#6e5e4d"/><stop offset="100%" stop-color="#403a34"/></radialGradient><radialGradient id="shadeOperand" cx="27%" cy="22%" r="89%"><stop offset="0%" stop-color="#577181"/><stop offset="59%" stop-color="#324a59"/><stop offset="100%" stop-color="#20303b"/></radialGradient></defs><g clip-path="url(#floorClip)" aria-hidden="true">${fragments.join('')}</g><g>${edgeLines}</g><g>${nodeVisual}</g>`;
@@ -1080,7 +1085,8 @@ function wire(){
       const d=Math.hypot(pos.x-point.x,pos.y-point.y);
       if(d<distance){closest=id;distance=d;}
     }
-    if(isReady()&&closest&&distance<40){e.preventDefault();openNodeEditor(closest);}
+    const hit=closest&&$('scene').querySelector(`[data-node="${closest}"] .node-outline`);
+    if(isReady()&&hit&&distance<=Number(hit.getAttribute('r'))+4){e.preventDefault();openNodeEditor(closest);}
   });
   $('expression-input').addEventListener('input',changeInput);
   $('expression-input').addEventListener('blur',()=>{if(state.draft)finishEditing();});
