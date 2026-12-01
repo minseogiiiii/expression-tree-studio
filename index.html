@@ -204,6 +204,18 @@ body{font-size:14px;line-height:1.48}
 @media(max-width:970px){.visual-layout{grid-template-columns:minmax(0,1fr)}.scene-panel{min-height:475px}.scene-wrapper{height:430px}.analysis-column{display:block}.analysis-column>.analysis-panel{display:block}.analysis-inner{min-height:0}.execution-grid{grid-template-columns:1fr 1fr}.node-section-head{padding:12px 20px 0}.inspector-inner{padding:9px 20px 15px}}
 @media(max-width:640px){.topbar{min-height:55px;padding:9px 15px}.main{padding:19px 13px 16px}.workspace-heading{margin-bottom:12px;gap:6px}.workspace-heading h1{font-size:21px}.workspace-caption{display:none}.editor-main{padding:10px 13px}.editor-sample{padding:9px 13px}.editor input{font-size:23px}.scene-panel{min-height:418px}.scene-wrapper{min-height:352px}.scene-bottom{padding:8px 11px}.scene-help{font-size:10px;line-height:1.45;max-width:70%;bottom:12px}.pane-title{font-size:12px}.panel-top{padding:0 14px;height:42px}.analysis-inner{padding:16px}.node-section-head{padding:11px 16px 0}.inspector-inner{padding:9px 16px 14px}.inspector-panel .change-panel .panel-top{padding:0 16px}.inspector-panel .change-panel .change-inner{padding:10px 16px 14px}.big-value{font-size:49px}.execution-head{padding:10px 11px;gap:9px;flex-wrap:wrap}.execution-controls{flex-wrap:wrap;justify-content:flex-start}.execution-controls .trace-details{margin-right:6px}.execution-grid{grid-template-columns:1fr}.timeline-bar{padding:7px 11px}.timeline-bar input{max-width:38%;width:115px}.footer{font-size:10px;gap:5px}}
 
+/* v3.5: one starting instruction, optional controls, readable defaults. */
+.ux-hint{font:500 13px/1.45 var(--sans);color:#e0c39e;margin:3px 0 5px}
+.ux-prompt{font:13px/1.6 var(--sans);color:#a9bac4;margin:12px 22px 20px}
+.scene-tools summary{cursor:pointer;padding:9px 11px;color:#d2dee5;font:500 11px var(--sans);white-space:nowrap}
+.scene-tools summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ux-camera-controls{display:flex;border-top:1px solid #435461}.ux-camera-controls button{border-bottom:0;border-right:1px solid #435461}
+.ux-unselected .node-group:not(.ghost){opacity:1}.ux-unselected .node-group.selected .node-outline{stroke-width:1.7;filter:none}
+.ux-unselected .node-group:not(:hover) .node-id{opacity:0}.ux-unselected .scene-link{opacity:.75}
+.scene-help{color:#a9bac4;font-size:11px}.node-section-head .hint{display:none}
+.execution:not(.ux-expanded) .execution-head{border-bottom:0}.execution:not(.ux-expanded) #trace-details{background:#c7a47b;color:#101820;border-color:#c7a47b;min-width:130px;margin:0}
+.execution .order-toggle button{padding:0 8px;font:500 11px var(--sans)}
+@media(max-width:640px){.ux-prompt{margin:10px 16px 16px}.ux-hint{font-size:12px}.scene-tools summary{padding:8px;font-size:10px}.scene-help{font-size:10px}.execution .order-toggle button{padding:0 6px}}
 </style>
 </head>
 <body>
@@ -1299,7 +1311,52 @@ function wire(){
     }
   });
 }
-wire();render();
+// v3.5: progressive disclosure; no changes to the parser or trace engine.
+const ux={inspected:false};
+function wireUX(){
+  const editor=$('expression-input');
+  const hint=document.createElement('p');hint.id='ux-hint';hint.className='ux-hint';editor.before(hint);
+  editor.setAttribute('aria-describedby','ux-hint input-status');
+  const tools=document.querySelector('.scene-tools');const detail=document.createElement('details');detail.id='ux-camera';const summary=document.createElement('summary');summary.textContent='View controls';const controls=document.createElement('div');controls.className='ux-camera-controls';while(tools.firstChild)controls.append(tools.firstChild);detail.append(summary,controls);tools.append(detail);
+  const prompt=document.createElement('p');prompt.id='ux-inspect-prompt';prompt.className='ux-prompt';$('inspector').before(prompt);
+  $('scene-wrapper').addEventListener('pointerup',()=>{if(state.pointer?.mode==='node'&&isReady())ux.inspected=true;},true);
+  $('scene').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-node]')&&isReady())ux.inspected=true;},true);
+  $('stack-frames').addEventListener('click',e=>{if(e.target.closest('[data-frame]'))ux.inspected=true;},true);
+  $('reset-all').addEventListener('click',()=>{ux.inspected=false;detail.open=false;},true);
+  $('trace-details').addEventListener('click',()=>{if(state.traceExpanded)pause();},true);
+  const labels=document.querySelectorAll('.insight-grid span');labels[0].textContent='Without parentheses';labels[1].textContent='Value';
+  document.querySelector('.workspace-caption').textContent='Edit an expression to begin';
+  document.querySelector('.scene-help').textContent='Select a node to inspect · Drag empty space to orbit';
+  for(const el of document.querySelectorAll('[data-order]'))el.textContent=el.dataset.order[0].toUpperCase()+el.dataset.order.slice(1);
+  $('diff-toggle').title='Show the previous tree structure as dashed lines';
+}
+function renderUX(){
+  const ready=isReady(), selected=ux.inspected&&ready, rotated=Boolean(semanticPrevious());
+  const hint=$('ux-hint');
+  if(!ready)hint.textContent='Finish your expression to continue.';
+  else if(state.traceExpanded)hint.textContent='Follow the highlighted node as the recursive call stack changes.';
+  else if(rotated)hint.textContent='Notice what changed. Try tracing the recursion below.';
+  else if(!selected&&state.index===0)hint.textContent='Start here: change 8 to 9 and watch the tree update.';
+  else if(!selected)hint.textContent='Select an operator in the tree to explore its grouping.';
+  else hint.textContent='Inspect or edit the selected node. Try changing its grouping when available.';
+  $('inspector').hidden=!selected;
+  $('ux-inspect-prompt').hidden=selected;
+  $('ux-inspect-prompt').textContent=ready?'Select a number or operator in the tree to see its value and available actions.':'Complete the expression to inspect its nodes.';
+  $('scene-wrapper').classList.toggle('ux-unselected',!selected&&state.step===0);
+  const l=$('rotate-left'),r=$('rotate-right');
+  if(l&&r){l.hidden=l.disabled;r.hidden=r.disabled;l.textContent=r.disabled?'Change grouping':'Group left';r.textContent=l.disabled?'Change grouping':'Group right';}
+  $('diff-toggle').hidden=!rotated;$('diff-legend').hidden=!rotated||!state.diffVisible;
+  if(ready){const v=evaluate(root()), raw=rawInorderEvaluation(root());if(v.ok&&raw.ok&&v.value!==raw.value)$('meaning-note').textContent='Without parentheses, the result changes from '+formatValue(v)+' to '+formatValue(raw)+'.';}
+  if(rotated){const before=evaluate(state.history[state.index-1].root),after=evaluate(root());if(before.ok&&after.ok)$('change-note').textContent=before.value===after.value?'The inorder sequence stays the same. This expression keeps the same value.':'The inorder sequence stays the same, but grouping changes the value from '+formatValue(before)+' to '+formatValue(after)+'.';}
+  document.querySelector('.scene-steps').hidden=$('undo').disabled&&$('redo').disabled;
+  const expanded=state.traceExpanded;
+  $('trace-details').textContent=expanded?'Hide trace':'Trace recursion';
+  for(const el of document.querySelectorAll('.execution-controls .order-toggle, .execution-controls > button:not(#trace-details), #step-count, .timeline-bar'))el.hidden=!expanded;
+  document.querySelector('.execution').classList.toggle('ux-expanded',expanded);
+}
+
+const originalRender=render;render=function(){originalRender();renderUX();};
+wireUX();wire();render();
 window.__ETS_DEBUG__={getState:()=>({index:state.index,historyCount:state.history.length,expression:safeInfix(root()),inputStatus:state.input.status,ghostId:state.input.ghostId,selectedId:state.selectedId,editingNode:state.nodeEdit?.id||null,order:state.order,step:state.step,traceLength:steps().length,camera:{...state.camera},traceExpanded:state.traceExpanded,diffVisible:state.diffVisible,semanticAvailable:!!semanticPrevious(),stackPhase:$('stack-phase').textContent,projectedCount:state.projected.size,morphActive:!!state.morphFrame,positions:[...state.visualPositions].map(([id,p])=>({id,x:p.x,y:p.y})),targets:[...state.projected].map(([id,p])=>({id,x:p.x,y:p.y}))}),resetCamera,fitCamera,zoom,orbit:cameraOrbit};
 
 </script>
